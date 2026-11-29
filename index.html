@@ -1,46 +1,112 @@
 
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Senin İçin ❤️</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;background:#080b16;color:white;
- font-family:Georgia,serif;overflow-x:hidden;text-align:center
+ margin:0;
+ min-height:100vh;
+ background:#080b16;
+ color:white;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+ text-align:center;
 }
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;min-height:100vh;display:flex;
- flex-direction:column;align-items:center;justify-content:center;padding:25px}
-h1{font-size:clamp(27px,6vw,42px);color:#ffd5e5;font-weight:normal}
-p{line-height:1.8;color:#f4dce7;font-size:17px}
+
+#stars{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+}
+
+main{
+ position:relative;
+ z-index:1;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+}
+
+h1{
+ font-size:clamp(27px,6vw,42px);
+ color:#ffd5e5;
+ font-weight:normal;
+}
+
+p{
+ line-height:1.8;
+ color:#f4dce7;
+ font-size:17px;
+}
+
 button{
- border:1px solid #f3b6d0;background:#d66d9b;color:white;
- padding:14px 35px;border-radius:30px;font-size:17px;
- cursor:pointer;margin-top:20px;box-shadow:0 0 20px #d66d9b55
+ border:1px solid #f3b6d0;
+ background:#d66d9b;
+ color:white;
+ padding:14px 35px;
+ border-radius:30px;
+ font-size:17px;
+ cursor:pointer;
+ margin-top:20px;
+ box-shadow:0 0 20px #d66d9b55;
 }
-button:hover{transform:scale(1.05)}
+
+button:hover{
+ transform:scale(1.05);
+}
+
 .hidden{display:none!important}
-.tulips{font-size:48px;letter-spacing:8px;margin:20px 0;animation:sway 3s infinite ease-in-out}
-@keyframes sway{50%{transform:rotate(4deg) scale(1.04)}}
-.photo{
- width:min(340px,85vw);height:390px;object-fit:cover;
- border:5px solid #f6c8dc;border-radius:18px;
- box-shadow:0 0 30px #e58db755;
- animation:appear 1s ease
+
+.tulips{
+ font-size:48px;
+ letter-spacing:8px;
+ margin:20px 0;
+ animation:sway 3s infinite ease-in-out;
 }
-@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
-.counter{color:#e9a9c5;margin-top:20px}
-.message{max-width:550px;margin:15px auto}
-.heart{color:#f59cbd;font-size:25px}
+
+@keyframes sway{
+ 50%{transform:rotate(4deg) scale(1.04)}
+}
+
+.photo{
+ width:min(340px,85vw);
+ height:390px;
+ object-fit:cover;
+ border:5px solid #f6c8dc;
+ border-radius:18px;
+ box-shadow:0 0 30px #e58db755;
+ animation:appear 1s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px) scale(.96)}
+ to{opacity:1;transform:none}
+}
+
+.counter{
+ color:#e9a9c5;
+ margin-top:20px;
+}
+
 </style>
 </head>
+
 <body>
+
 <canvas id="stars"></canvas>
+
 <main>
+
 <section id="first">
  <div class="tulips">🌷 🤍 🌷</div>
  <h1>Bugün biraz gülümsemeni istedim ❤️</h1>
@@ -58,7 +124,6 @@ button:hover{transform:scale(1.05)}
 <section id="photos" class="hidden">
  <h1 id="photoTitle">O güzel günlerden biri...</h1>
  <img id="photo" class="photo" src="" alt="Çocukluk fotoğrafı">
- <p id="photoMessage" class="message"></p>
  <div class="counter" id="counter"></div>
  <button id="next" onclick="nextPhoto()">Sonraki ❤️</button>
 </section>
@@ -66,56 +131,48 @@ button:hover{transform:scale(1.05)}
 <section id="final" class="hidden">
  <div class="tulips">🌷 🤍 🌷 🤍 🌷</div>
  <h1>İyi ki varsın ❤️</h1>
- <p class="message">
- Bazen insanın güzel şeyleri duymaya, biraz olsun gülümsemeye
- ihtiyacı olur. Umarım bu küçük sürpriz yüzünde bir tebessüm
- oluşturur. Geçmişteki o küçücük halinden bugünkü güzel haline
- kadar her şeyin çok kıymetli. Kötü günler geçer, güzel günler
- mutlaka gelir. Kendini hiçbir zaman üzme, çünkü sen
- sandığından çok daha değerlisin. Seni çok seviyorum. ❤️
- </p>
- <div class="heart">Sana kocaman sarılıyorum 🤍</div>
 </section>
+
 </main>
 
 <script>
-const messages=[
- "Şu tatlı gülüşe bak... ❤️",
- "Ne kadar da güzel bir çocukmuşsun.",
- "O küçücük halin bile çok özelmiş.",
- "Yüzündeki gülümseme hiç eksilmesin.",
- "Zaman geçmiş ama güzelliğin hep kalmış.",
- "İyi ki bu dünyaya gelmişsin. 🤍"
-];
 
 let current=0;
 
 function hideAll(){
- ["first","intro","photos","final"].forEach(id=>
- document.getElementById(id).classList.add("hidden"));
+ ["first","intro","photos","final"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
 }
+
 function start(){
  hideAll();
  document.getElementById("intro").classList.remove("hidden");
 }
+
 function showPhoto(i){
  current=i;
  hideAll();
  document.getElementById("photos").classList.remove("hidden");
  updatePhoto();
 }
+
 function updatePhoto(){
  const img=document.getElementById("photo");
+
  img.src="fotograflar/foto"+(current+1)+".jpeg";
  img.alt="Çocukluk fotoğrafı "+(current+1);
+
  img.style.animation="none";
  void img.offsetWidth;
  img.style.animation="appear 1s ease";
- document.getElementById("photoMessage").textContent=messages[current];
+
  document.getElementById("counter").textContent=(current+1)+" / 6";
+
  document.getElementById("next").textContent=
  current===5?"Son mesaj ❤️":"Sonraki ❤️";
 }
+
 function nextPhoto(){
  if(current<5){
   current++;
@@ -127,12 +184,16 @@ function nextPhoto(){
 }
 
 // Yıldızlı gökyüzü
+
 const canvas=document.getElementById("stars");
 const ctx=canvas.getContext("2d");
+
 let stars=[];
+
 function resize(){
  canvas.width=innerWidth;
  canvas.height=innerHeight;
+
  stars=Array.from({length:130},()=>({
   x:Math.random()*canvas.width,
   y:Math.random()*canvas.height,
@@ -140,8 +201,10 @@ function resize(){
   a:Math.random()
  }));
 }
+
 function draw(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
+
  stars.forEach(s=>{
   s.a+=.015;
   ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
@@ -150,12 +213,17 @@ function draw(){
   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
   ctx.fill();
  });
+
  ctx.globalAlpha=1;
  requestAnimationFrame(draw);
 }
+
 window.addEventListener("resize",resize);
+
 resize();
 draw();
+
 </script>
+
 </body>
 </html>
