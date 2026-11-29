@@ -97,7 +97,6 @@ button:hover{
  color:#e9a9c5;
  margin-top:20px;
 }
-
 </style>
 </head>
 
@@ -129,14 +128,12 @@ button:hover{
 </section>
 
 <section id="final" class="hidden">
- <div class="tulips">🌷 🤍 🌷 🤍 🌷</div>
  <h1>İyi ki varsın ❤️</h1>
 </section>
 
 </main>
 
 <script>
-
 let current=0;
 
 function hideAll(){
@@ -159,7 +156,6 @@ function showPhoto(i){
 
 function updatePhoto(){
  const img=document.getElementById("photo");
-
  img.src="fotograflar/foto"+(current+1)+".jpeg";
  img.alt="Çocukluk fotoğrafı "+(current+1);
 
@@ -168,7 +164,6 @@ function updatePhoto(){
  img.style.animation="appear 1s ease";
 
  document.getElementById("counter").textContent=(current+1)+" / 6";
-
  document.getElementById("next").textContent=
  current===5?"Son mesaj ❤️":"Sonraki ❤️";
 }
@@ -184,10 +179,8 @@ function nextPhoto(){
 }
 
 // Yıldızlı gökyüzü
-
 const canvas=document.getElementById("stars");
 const ctx=canvas.getContext("2d");
-
 let stars=[];
 
 function resize(){
@@ -219,10 +212,8 @@ function draw(){
 }
 
 window.addEventListener("resize",resize);
-
 resize();
 draw();
-
 </script>
 
 </body>
